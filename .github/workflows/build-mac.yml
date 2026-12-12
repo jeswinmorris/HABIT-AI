@@ -12,7 +12,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run check-planner
+      - run: npm run check:planner
       - run: npm run build:mac
       - uses: actions/upload-artifact@v4
         with:
