@@ -5,7 +5,7 @@ on:
 
 jobs:
   build-mac:
-    runs-on: macos-latest
+    runs-on: macos-13
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,8 +13,8 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run check:planner
-      - run: npm run build:mac
+      - run: npm run build && npx electron-builder --mac --x64 --publish=never
       - uses: actions/upload-artifact@v4
         with:
-          name: HABIT-AI-mac-5.3.8
+          name: HABIT-AI-mac-intel-5.3.8
           path: release/*.dmg
